@@ -188,7 +188,7 @@ class PlantBot(Bot):
         time_since = time.time() - self._last_read_time
 
         if time_since > self._PROBE_WARN_TIME:
-            await self._discord_logger.warning(
+            await self._logger.warning(
                 title="PROBE TIMEOUT",
                 message=f"It has been {round(time_since)}s since a reading from the probe. Its battery may be dead",
             )
