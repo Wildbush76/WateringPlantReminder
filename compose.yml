@@ -3,12 +3,10 @@ services:
     build:
       context: .
       platforms:
-        - linux/arm64
+       # - linux/arm64
         - linux/amd64
     image: ghcr.io/wildbush76/plant_bot:latest
 
-    environment:
-      - DATA_PATH=/var/lib/plant_bot/
     volumes:
       - /var/run/dbus:/var/run/dbus
       - plant_data:/var/lib/plant_bot

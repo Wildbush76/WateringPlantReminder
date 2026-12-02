@@ -68,7 +68,7 @@ class PlantBot(Bot):
         discord_logger = get_user_log_handler(self, self._settings.owner)
         discord_logger.setLevel(logging.INFO)
         discord_logger.setFormatter(log_format)
-        self._logger.addHandler(self._discord_logger)
+        self._logger.addHandler(discord_logger)
 
     async def _device_callback(self, device: BleakClient) -> None:
         self._last_read_time = time.time()

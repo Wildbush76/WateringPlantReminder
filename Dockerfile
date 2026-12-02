@@ -16,11 +16,11 @@ RUN uv sync --no-dev --locked --no-editable
 #Part 2
 FROM python:3.13-slim-trixie AS runtime
 COPY --from=builder --chown=root:root /app/.venv /app/.venv
-VOLUME /var/lib/plant_bot
 
 RUN chmod -R o=rx /app
 
 RUN useradd -m app
+RUN mkdir -p /var/lib/plant_bot && chown -R app:app /var/lib/plant_bot
 USER app
 
 ENV PYTHONPATH=/app/.venv/lib/python3.13/site-packages
