@@ -53,7 +53,7 @@ class DataProcessor:
 
     async def delete_data(self) -> bool:
         if not self._data_file.exists():
-            return False
+            return True
 
         self._data_file.unlink()
         self._window.clear()
